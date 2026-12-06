@@ -39,7 +39,7 @@ CASES = [
     ("像素数不符", lambda: bad(lambda: pkg.transform(GRID, 2, 2, 1))),
     ("单列图", lambda: pkg.transform([7, 8, 9], 1, 3, 6) == ([9, 8, 7], 3, 1)),
     ("单行图", lambda: pkg.transform([7, 8, 9], 3, 1, 8) == ([9, 8, 7], 1, 3)),
-    ("复合与撤销", lambda: pkg.compose(6, 6) == 3 and pkg.compose(2, 2) == 1 and pkg.compose(6, 8) == 1 and all(twice(a, b) for a in range(1, 9) for b in range(1, 9)) and pkg.undo(6) == 8 and pkg.undo(8) == 6),]
+    ("复合与撤销", lambda: pkg.compose(6, 6) == 3 and pkg.compose(2, 2) == 1 and pkg.compose(6, 8) == 1 and all(twice(a, b) for a in range(1, 9) for b in range(1, 9)) and all(pkg.compose(pkg.compose(a, b), c) == pkg.compose(a, pkg.compose(b, c)) for a in range(1, 9) for b in range(1, 9) for c in range(1, 9)) and all(pkg.compose(a, pkg.undo(a)) == 1 for a in range(1, 9))),]
 
 
 @pytest.mark.parametrize("name,check", CASES, ids=[c[0] for c in CASES])
