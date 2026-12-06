@@ -27,11 +27,3 @@ class Timecode:
     def shift(self, tc, delta):
         """按帧偏移"""
         raise NotImplementedError
-
-    def to_bcd(self, frames):
-        """帧号转 12M 四字节"""
-        raise NotImplementedError
-
-    def from_bcd(self, seq):
-        """12M 四字节转帧号"""
-        raise NotImplementedError

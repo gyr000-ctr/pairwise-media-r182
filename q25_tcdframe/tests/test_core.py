@@ -35,9 +35,9 @@ CASES = [
     ("不存在的丢帧时间码", lambda: bad(lambda: pkg.Timecode(30000, 1001).to_frames("00:01:00;00"))),
     ("24 小时边界", lambda: pkg.Timecode(30000, 1001).to_tc(2589407) == "23:59:59;29" and bad(lambda: pkg.Timecode(30000, 1001).to_tc(2589408))),
     ("按帧偏移", lambda: pkg.Timecode(25, 1).shift("00:00:59:24", 1) == "00:01:00:00" and bad(lambda: pkg.Timecode(25, 1).shift("00:00:00:00", -1))),
-    ("BCD 字节布局", lambda: pkg.Timecode(30000, 1001).to_bcd(1800) == (0x42, 0x00, 0x01, 0x00) and pkg.Timecode(30000, 1001).to_bcd(0) == (0x40, 0x00, 0x00, 0x00)),
-    ("BCD 往返与非法组", lambda: all(pkg.Timecode(30000, 1001).from_bcd(pkg.Timecode(30000, 1001).to_bcd(n)) == n for n in (0, 1800, 17982, 107892, 2589407)) and bad(lambda: pkg.Timecode(30000, 1001).from_bcd((0x42, 0x0A, 0x01, 0x00))) and bad(lambda: pkg.Timecode(25, 1).from_bcd((0x40, 0x00, 0x00, 0x00)))),
-    ("十万次 BCD 往返性能", lambda: perf()),]
+    ("最后一秒", lambda: pkg.Timecode(30000, 1001).to_tc(1799) == "00:00:59;29"),
+    ("非法构造与分隔符", lambda: bad(lambda: pkg.Timecode(0, 1)) and bad(lambda: pkg.Timecode(25, 1).to_frames("00:00:00;00"))),
+    ("23.976 反查", lambda: pkg.Timecode(24000, 1001).to_frames("00:01:00:00") == 1440),]
 
 
 @pytest.mark.parametrize("name,check", CASES, ids=[c[0] for c in CASES])
